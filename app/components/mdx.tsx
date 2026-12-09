@@ -6,6 +6,10 @@
 // Map SSR-safe components to be rendered at build time and used in MDX files
 export const components = {
   Example: './Example.tsx',
+  TAMUFooter: './TAMUFooter.tsx',
+  LandingHero: './LandingHero.tsx',
+  LogoStrip: './LogoStrip.tsx',
+  ManifestHomepage: './ManifestHomepage.tsx',
 };
 
 // Map browser-only components to their source files; the builder bundles
@@ -13,4 +17,7 @@ export const components = {
 export const clientComponents = {
   ExampleClient: './Example.client.tsx',
   StoryMapJS: './StoryMapJS.client.tsx',
+  MapWithDateSlider: './MapWithDateSlider.client.tsx',
+  BeforeAfter: './BeforeAfter.client.tsx',
+  OpacityCompare: './OpacityCompare.client.tsx',
 };

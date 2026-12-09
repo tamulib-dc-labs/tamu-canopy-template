@@ -1,11 +1,12 @@
 import {Meta, Stylesheet} from "@canopy-iiif/app/head";
-import {CanopyHeader, CanopyFooter} from "@canopy-iiif/app/ui";
+import {CanopyHeader} from "@canopy-iiif/app/ui";
 
 export function Head() {
   return (
     <>
-      <Meta />
+      <Meta siteTitle="Site Title" />
       <Stylesheet />
+      <link rel="icon" href="/favicon.ico" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link
         rel="preconnect"
@@ -16,6 +17,12 @@ export function Head() {
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,50,0..1;1,9..144,300..600,50,0..1&display=swap"
         rel="stylesheet"
       />
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      />
+      {/* Only needed if a page uses the BeforeAfter component */}
+      <script src="/before-after.js" />
     </>
   );
 }
@@ -23,11 +30,15 @@ export function Head() {
 export function App({children}) {
   return (
     <>
-      <CanopyHeader logo={Logo} />
+      <CanopyHeader
+        navigation={[
+          {href: "/search", label: "Search"},
+        ]}
+        title="Site Title"
+        logo={Logo}
+      />
       <main>{children}</main>
-      <CanopyFooter>
-        <p>Copyright 2026 Site Title, MIT License. A Canopy IIIF Project.</p>
-      </CanopyFooter>
+      <TAMUFooter />
     </>
   );
 }
