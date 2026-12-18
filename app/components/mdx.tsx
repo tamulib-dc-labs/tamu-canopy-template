@@ -6,6 +6,7 @@
 // Map SSR-safe components to be rendered at build time and used in MDX files
 export const components = {
   Example: './Example.tsx',
+  AUXHeader: './AUXHeader.tsx',
   TAMUFooter: './TAMUFooter.tsx',
   LandingHero: './LandingHero.tsx',
   LogoStrip: './LogoStrip.tsx',
