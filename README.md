@@ -8,6 +8,18 @@ This repository offers a trimmed down starting point for new Canopy IIIF project
 
 Walk through the [Quick Start guide](https://nulib-ds.github.io/canopy/docs/user-guides/canopy-get-started.html) to stand up your new digital project, configure `canopy.yml` using IIIF collections and manifests, and add pages and layouts under `content/`.
 
+### Node version
+
+This template requires **Node 24** (pinned in `.nvmrc`). Run `nvm use` before `npm install` or `npm run dev` so the right version is active. Building under an older Node (for example Node 18) fails with a confusing Tailwind `Cannot find native binding` error rather than a clear version message.
+
+### Site title and menu
+
+Set the site title only in `canopy.yml` (`title`) and the header menu only in `content/navigation.yml`. The page `<title>` and the `<AUXHeader>` in `content/_app.mdx` both read from those files, so you don't need to repeat them in `_app.mdx`. `<AUXHeader title="..." navigation={[...]} />` still accepts overrides, but the configured values win when they are set.
+
+### Slideshow component
+
+`<Slideshow label="..." />` (from `app/components/Slideshow.tsx`) renders an inline carousel of the manifests a page references. Use it on any MDX page whose frontmatter lists `referencedManifests`; the `label` names the carousel for screen readers.
+
 ## Preview from the monorepo
 
 Working inside `nulib-ds/canopy`? Run `npm run preview:template` to stage this starter into `.template-preview/`, install its dependencies, and launch `npm run dev`. Stop the script with `Ctrl+C` when you are done.

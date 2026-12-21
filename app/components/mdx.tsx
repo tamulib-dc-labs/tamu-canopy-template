@@ -11,6 +11,7 @@ export const components = {
   LandingHero: './LandingHero.tsx',
   LogoStrip: './LogoStrip.tsx',
   ManifestHomepage: './ManifestHomepage.tsx',
+  Slideshow: './Slideshow.tsx',
 };
 
 // Map browser-only components to their source files; the builder bundles

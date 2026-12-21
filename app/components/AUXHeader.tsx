@@ -1,11 +1,20 @@
 import React from "react";
 import { SearchPanelTeaserResults } from "@canopy-iiif/app/ui/server";
 import { withBasePath } from "@canopy-iiif/app/base-path";
+// Same helper Canopy's own header and <ReferencedItems> use to read the page
+// context, which carries the site title (canopy.yml `title`) and the primary
+// navigation (content/navigation.yml).
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+import navigationHelpers from "@canopy-iiif/app/lib/components/navigation.js";
 
 /**
  * Aggie UX site header, mirroring the library.tamu.edu production header
  * (utility nav + identity + main nav). Only the site title and the main nav
  * links are this project's own; the library mega menus are left out.
+ *
+ * The site title comes from canopy.yml (`title`) and the main nav links from
+ * content/navigation.yml, both read from Canopy's page context. The `title`
+ * and `navigation` props are optional overrides.
  *
  * Root-relative hrefs ("/search", "/map", "/") are prefixed with the
  * CANOPY_BASE_PATH by Canopy at build time. Library links are absolute
@@ -63,9 +72,40 @@ const SiteSearch = () => (
 
 const LIB = "https://library.tamu.edu";
 
-const navigation = [
+type NavLink = { href: string; label: string };
+
+// Used only when content/navigation.yml is missing or empty.
+const defaultNavigation: NavLink[] = [
   { href: "/search", label: "Search" },
 ];
+
+type NavEntry = { href?: unknown; label?: unknown; title?: unknown };
+
+type PageContextValue = {
+  site?: { title?: string } | null;
+  primaryNavigation?: NavEntry[];
+} | null;
+
+function usePageContext(): PageContextValue {
+  const ctx =
+    navigationHelpers && typeof navigationHelpers.getPageContext === "function"
+      ? navigationHelpers.getPageContext()
+      : null;
+  return ctx ? (React.useContext(ctx) as PageContextValue) : null;
+}
+
+// navigation.yml entries are passed through as written ({href, label}); hrefs
+// are root-relative and get the base path from Canopy at build time, like
+// every other root-relative link, so it must not be added here as well.
+function toNavLinks(entries: NavEntry[] | null | undefined): NavLink[] {
+  if (!Array.isArray(entries)) return [];
+  return entries
+    .filter((e): e is NavEntry & { href: string } => !!e && typeof e.href === "string" && !!e.href.trim())
+    .map((e) => ({
+      href: e.href.trim(),
+      label: String(e.label || e.title || e.href).trim(),
+    }));
+}
 
 const ctas = [
   { href: `${LIB}/askus.html`, label: "Help" },
@@ -158,7 +198,23 @@ const Dropdowns = ({ idSuffix }: { idSuffix: string }) => (
   </>
 );
 
-export default function AUXHeader({ title = "Site Title" }: { title?: string }) {
+export default function AUXHeader({
+  title: titleProp,
+  navigation: navigationProp,
+}: {
+  title?: string;
+  navigation?: NavLink[];
+}) {
+  const context = usePageContext();
+  const siteTitle =
+    context && context.site && typeof context.site.title === "string" ? context.site.title.trim() : "";
+  const title = siteTitle || titleProp || "Site Title";
+  const contextNavigation = toNavLinks(context ? context.primaryNavigation : null);
+  const navigation = contextNavigation.length
+    ? contextNavigation
+    : navigationProp && navigationProp.length
+      ? navigationProp
+      : defaultNavigation;
   return (
     <div className="aux-chrome">
       <div aria-label="Skip Navigation" role="navigation">

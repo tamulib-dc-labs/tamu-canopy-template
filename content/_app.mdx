@@ -3,7 +3,7 @@ import {Meta, Stylesheet} from "@canopy-iiif/app/head";
 export function Head() {
   return (
     <>
-      <Meta siteTitle="Site Title" />
+      <Meta />
       <Stylesheet />
       <link rel="icon" href="/favicon.ico" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +31,7 @@ export function Head() {
 export function App({children}) {
   return (
     <>
-      <AUXHeader title="Site Title" />
+      <AUXHeader />
       <main id="main-content">{children}</main>
       <TAMUFooter />
     </>

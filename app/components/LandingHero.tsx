@@ -116,7 +116,7 @@ export default function LandingHero({
         <div className="hero__content">
           <div className="heading-group heading-group--display">
             {superhead ? <span className="superhead">{superhead}</span> : null}
-            <h1>Explore Our History</h1>
+            <h1>{finalHeadline}</h1>
           </div>
 
           {description ? <p className="hero__description">{description}</p> : null}
