@@ -454,3 +454,15 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+
+/* TAMUFooter columns: stacked on phones, so the footer doesn't widen the page
+   and push the fixed "Menu & Search" bar out of view. */
+.tamu-footer__columns {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 769px) {
+  .tamu-footer__columns {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+}

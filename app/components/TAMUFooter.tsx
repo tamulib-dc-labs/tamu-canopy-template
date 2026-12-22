@@ -47,12 +47,12 @@ export default function TAMUFooter() {
         }}
       >
         <div
+          className="tamu-footer__columns"
           style={{
             maxWidth: "1200px",
             margin: "0 auto",
             padding: "2.5rem 1.5rem",
             display: "grid",
-            gridTemplateColumns: "1fr 2fr 1fr",
             gap: "2rem",
             alignItems: "start",
           }}
