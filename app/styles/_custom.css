@@ -466,3 +466,13 @@
     grid-template-columns: 1fr 2fr 1fr;
   }
 }
+
+/* Markdown tables: scroll inside their frame when wider than the screen. */
+.markdown-table__frame {
+  overflow-x: auto;
+}
+
+.markdown-table__frame:focus-visible {
+  outline: 2px solid var(--color-accent-default);
+  outline-offset: 2px;
+}

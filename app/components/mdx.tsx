@@ -11,6 +11,7 @@ export const components = {
   LandingHero: './LandingHero.tsx',
   LogoStrip: './LogoStrip.tsx',
   ManifestHomepage: './ManifestHomepage.tsx',
+  MarkdownTable: './MarkdownTable.tsx',
   Slideshow: './Slideshow.tsx',
 };
 
